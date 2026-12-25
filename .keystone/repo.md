@@ -1,0 +1,4 @@
+- FasterRag is a backend-only Retrieval-Augmented Generation framework in Python (`src/fasterrag`).
+- The project's own rules are in `CLAUDE.md` at the repository root. Read it before writing code.
+- Where a project rule conflicts with a Keystone rule that cannot be changed locally, the Keystone rule wins.
+- Pull requests target `main`. CI runs `.github/workflows/ci.yml`; run its checks locally before pushing.

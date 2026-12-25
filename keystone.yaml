@@ -1,0 +1,28 @@
+keystone_version: '0.2'
+stacks:
+- python
+tools:
+- codex
+scm: github
+ci: none
+gate_mode: observe
+default_branch: main
+repo:
+  name: fasterrag
+  owner_team: fasterrag-maintainers
+  criticality: medium
+  critical_paths: []
+commands:
+  build: uv sync
+  test: pytest -m "not integration and not eval and not load and not soak"
+  lint: ruff check . && ruff format --check . && mypy
+overrides:
+  disabled_rules: []
+options:
+  copilot_legacy_instructions: false
+  cursor_rule_file: false
+skip:
+  reason: FasterRag keeps its own PR template; the gate pipeline waits for a released
+    Keystone wheel
+  features:
+  - pr_template

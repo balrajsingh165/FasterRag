@@ -141,3 +141,9 @@ fasterRag is a FastAPI-based, backend-only, one-stop Retrieval-Augmented Generat
 - Do NOT let Autopilot auto-apply configuration changes (suggest-only, human approves).
 - Do NOT swallow exceptions, use bare `except`, or return generic 500s without a problem+json body.
 - Do NOT skip, merge, or reorder gates (A: audit → B: doc hardening → C: build slices).
+
+## AI coding rules (Keystone)
+
+The organisation-wide AI coding rules are generated into `AGENTS.md` by Keystone; do not edit that file. Read it alongside this one.
+
+@AGENTS.md
