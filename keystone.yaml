@@ -2,7 +2,6 @@ keystone_version: '0.2'
 stacks:
 - python
 tools:
-- claude-code
 - codex
 scm: github
 ci: none
