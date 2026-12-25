@@ -1,0 +1,65 @@
+/* Fortiqo products bar: the same strip on top of every Fortiqo site. Source: fortiqo-frontend/brand-kit. */
+.fq-bar {
+  position: relative;
+  z-index: 10;
+  background: #15130f;
+  color: #d9d4ca;
+  font: 500 12.5px/1 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-bottom: 1px solid #2a261f;
+}
+.fq-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 76rem;
+  height: 36px;
+  margin: 0 auto;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fq-bar__inner::-webkit-scrollbar {
+  display: none;
+}
+.fq-bar a {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  color: #d9d4ca;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.fq-bar a:hover,
+.fq-bar a:focus-visible {
+  color: #ffffff;
+}
+.fq-bar a[aria-current="page"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+.fq-bar a[aria-current="page"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2600c;
+}
+.fq-bar svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.fq-bar__home {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff !important;
+}
+.fq-bar__sep {
+  flex-shrink: 0;
+  width: 1px;
+  height: 14px;
+  background: #3a352d;
+}

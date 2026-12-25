@@ -1,0 +1,216 @@
+/* Fortiqo theme for MkDocs Material sites. Source: fortiqo-frontend/brand-kit. Load after the site's own CSS. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap");
+
+:root,
+[data-md-color-scheme="default"] {
+  --fq-paper: #faf9f6;
+  --fq-surface: #ffffff;
+  --fq-sunk: #f3f1ec;
+  --fq-line: #e7e3dc;
+  --fq-ink: #15130f;
+  --fq-ink-2: #4a453d;
+  --fq-ink-3: #736d64;
+  --fq-ember: #f2600c;
+  --fq-ember-ink: #c2410c;
+  --fq-ember-soft: #fff0e5;
+
+  --md-primary-fg-color: var(--fq-ink);
+  --md-primary-fg-color--light: var(--fq-ink-2);
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: var(--fq-ink);
+  --md-primary-bg-color--light: var(--fq-ink-3);
+  --md-accent-fg-color: var(--fq-ember);
+  --md-accent-fg-color--transparent: rgba(242, 96, 12, 0.1);
+  --md-accent-bg-color: #ffffff;
+  --md-default-bg-color: var(--fq-paper);
+  --md-default-fg-color: var(--fq-ink);
+  --md-default-fg-color--light: var(--fq-ink-2);
+  --md-default-fg-color--lighter: var(--fq-ink-3);
+  --md-default-fg-color--lightest: var(--fq-line);
+  --md-typeset-color: var(--fq-ink);
+  --md-typeset-a-color: var(--fq-ember-ink);
+  --md-code-bg-color: var(--fq-sunk);
+  --md-code-fg-color: var(--fq-ink);
+  --md-footer-bg-color: var(--fq-ink);
+  --md-footer-bg-color--dark: #0c0b09;
+}
+
+body {
+  background: var(--fq-paper);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-header__topic,
+.md-nav__title {
+  font-family: "Bricolage Grotesque", var(--md-text-font-family), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+  color: var(--fq-ink);
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+}
+
+.md-header,
+.md-tabs {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--fq-ink);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.md-header {
+  box-shadow: 0 1px 0 var(--fq-line);
+}
+
+.md-header--shadow {
+  box-shadow: 0 1px 0 var(--fq-line), 0 8px 24px -16px rgba(21, 19, 15, 0.25);
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--fq-line);
+}
+
+.md-tabs__link {
+  color: var(--fq-ink-2);
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link--active {
+  color: var(--fq-ink);
+  font-weight: 600;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg,
+.md-nav__button.md-logo img {
+  height: 1.7rem;
+  width: auto;
+  border-radius: 7px;
+}
+
+.md-search__form {
+  background: var(--fq-sunk);
+  border-radius: 10px;
+}
+
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--fq-ink-3);
+}
+
+.md-search__input {
+  color: var(--fq-ink);
+}
+
+.md-banner {
+  background: #15130f;
+  padding: 0;
+  overflow: visible;
+}
+
+.md-banner__inner {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.md-banner .fq-bar {
+  border-bottom: 0;
+}
+
+.md-typeset a {
+  text-underline-offset: 3px;
+}
+
+.md-typeset a:hover {
+  color: var(--fq-ember);
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--fq-ember-ink);
+  font-weight: 600;
+}
+
+.md-typeset .md-button {
+  border-radius: 10px;
+  border-color: var(--fq-ink);
+  color: var(--fq-ink);
+  font-weight: 600;
+}
+
+.md-typeset .md-button--primary {
+  background: var(--fq-ink);
+  border-color: var(--fq-ink);
+  color: #ffffff;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background: var(--fq-ember);
+  border-color: var(--fq-ember);
+  color: #ffffff;
+}
+
+.md-typeset pre > code,
+.md-typeset .highlight pre {
+  border-radius: 12px;
+}
+
+.md-typeset .highlight {
+  border: 1px solid var(--fq-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.md-typeset .highlight pre {
+  margin: 0;
+}
+
+.md-typeset :not(pre) > code {
+  background: var(--fq-sunk);
+  border: 1px solid var(--fq-line);
+  border-radius: 6px;
+  padding: 0.05em 0.35em;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 12px;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) {
+  border-radius: 12px;
+  border: 1px solid var(--fq-line);
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--fq-sunk);
+  color: var(--fq-ink);
+}
+
+.md-footer {
+  background: var(--fq-ink);
+}
+
+.md-footer-meta {
+  background: #0c0b09;
+}
+
+::selection {
+  background: var(--fq-ember);
+  color: #ffffff;
+}
