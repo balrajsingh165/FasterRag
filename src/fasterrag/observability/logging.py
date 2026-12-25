@@ -174,7 +174,7 @@ class SecretMaskingFilter(logging.Filter):
             if key not in _RESERVED and not key.startswith("_"):
                 setattr(record, key, _mask_value(value, secrets))
 
-        if record.exc_info is not None and record.exc_text is None:
+        if record.exc_info and record.exc_text is None:
             record.exc_text = logging.Formatter().formatException(record.exc_info)
         if record.exc_text:
             record.exc_text = _mask(record.exc_text, secrets)
@@ -232,7 +232,7 @@ class JsonFormatter(logging.Formatter):
             if key not in _RESERVED and not key.startswith("_") and key != "trace_id":
                 payload[key] = value
 
-        if record.exc_info is not None:
+        if record.exc_info:
             payload["exception"] = record.exc_text or self.formatException(record.exc_info)
 
         return json.dumps(payload, default=str, separators=(",", ":"))
