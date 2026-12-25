@@ -764,3 +764,18 @@ def test_an_entry_naming_another_tenants_job_is_never_returned(journal: Journal)
 def test_the_lookup_on_an_empty_journal_creates_nothing(journal: Journal) -> None:
     assert journal.find_by_idempotency_key_blocking("key-1") is None
     assert not journal.root.exists()
+
+
+def test_the_tail_cache_stays_bounded_however_many_jobs_append(journal: Journal) -> None:
+    """Each job has its own documents log, so an unbounded cache grew once per job forever."""
+    jobs = journal_module.MAX_TRACKED_TAILS + 40
+    for index in range(jobs):
+        record = journal.create_job_blocking("default", SOURCES)
+        journal.record_document_blocking(
+            record.job_id,
+            DocumentRecord(document_id=f"d_{index}", source="a.pdf", status="indexed"),
+        )
+
+    assert len(journal._tails) == journal_module.MAX_TRACKED_TAILS
+    newest = journal._documents_path(record.job_id)
+    assert newest in journal._tails

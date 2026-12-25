@@ -109,6 +109,7 @@ __all__ = [
 
 DEFAULT_JOURNAL_ROOT: Final = Path(".fasterrag") / "journal"
 DELETED_DURING_INGEST: Final = "DELETED_DURING_INGEST"
+MAX_TRACKED_TAILS: Final = 256
 
 _JOBS_DIR: Final = "jobs"
 _COLLECTIONS_DIR: Final = "collections"
@@ -442,14 +443,22 @@ def _append_line(path: Path, line: str, tails: dict[Path, int]) -> None:
 
 
 def _append_held(path: Path, line: str, tails: dict[Path, int]) -> None:
-    """Append one line to a log whose lock the caller already holds."""
+    """Append one line to a log whose lock the caller already holds.
+
+    ``tails`` keeps the most recently written ``MAX_TRACKED_TAILS`` logs. Every job has its
+    own documents log, so an unbounded map grew by one entry per job for the life of the
+    process; a log that falls out only costs one byte read on its next append.
+    """
     with path.open("ab") as handle:
         size = os.fstat(handle.fileno()).st_size
         whole = size == 0 or tails.get(path) == size or _ends_a_line(path)
         data = (b"" if whole else b"\n") + line.encode("utf-8") + b"\n"
         handle.write(data)
         handle.flush()
+        tails.pop(path, None)
         tails[path] = size + len(data)
+        while len(tails) > MAX_TRACKED_TAILS:
+            del tails[next(iter(tails))]
 
 
 def _append_failed(path: Path, exc: OSError) -> IngestionError:
