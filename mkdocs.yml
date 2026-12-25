@@ -9,7 +9,7 @@ site_description: >-
 repo_url: https://github.com/balrajsingh165/fasterrag
 repo_name: balrajsingh165/fasterrag
 edit_uri: edit/main/userdocs/
-copyright: Apache-2.0 licensed. Every performance claim on this site is a goal unless it links to the benchmark ledger.
+copyright: fasterRag is a <a href="https://fortiqo.xyz">Fortiqo</a> product. Apache-2.0 licensed. Every performance claim on this site is a goal unless it links to the benchmark ledger.
 
 # CRITICAL: the site is built from userdocs/, a short user-facing set, and never from docs/.
 # docs/ is the engineering record: it holds todo.md and blockers.md, which describe unfixed
@@ -22,8 +22,8 @@ theme:
   name: material
   custom_dir: docs/overrides
   language: en
-  logo: assets/logo-mono.svg
-  favicon: assets/favicon.png
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
   icon:
     repo: fontawesome/brands/github
   features:
@@ -38,20 +38,12 @@ theme:
     - content.action.edit
     - toc.follow
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: indigo
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: indigo
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
+    scheme: default
+    primary: custom
+    accent: custom
+  font:
+    text: Geist
+    code: JetBrains Mono
 
 plugins:
   - search:
@@ -89,6 +81,8 @@ extra:
   generator: false
 
 extra_css:
+  - assets/fortiqo-mkdocs.css
+  - assets/fortiqo-bar.css
   - assets/extra.css
   - assets/intro.css
 

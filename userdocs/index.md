@@ -17,7 +17,7 @@ hide:
 <div class="fr-hero">
 <div class="fr-mark">
 <svg class="fr-rings" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100"/><circle cx="110" cy="110" r="82"/><circle cx="110" cy="110" r="64"/></svg>
-<svg class="fr-logo" viewBox="0 0 128 128" role="img" aria-label="The fasterRag logo: three chunk bars streaming into a lightning bolt"><defs><linearGradient id="fr-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#fr-tile)"/><g fill="#fff"><rect class="fr-bar" style="--i:0" x="18" y="40" width="34" height="9" rx="4.5"/><rect class="fr-bar" style="--i:1" x="12" y="59.5" width="30" height="9" rx="4.5"/><rect class="fr-bar" style="--i:2" x="20" y="79" width="22" height="9" rx="4.5"/><path class="fr-bolt" d="M84 14 52 68h20l-8 46 38-58H80z"/></g></svg>
+<svg class="fr-logo" viewBox="0 0 32 32" role="img" aria-label="The fasterRag mark: a citation in brackets"><rect width="32" height="32" rx="8" fill="#15130f"/><path d="M12.5 8H9v16h3.5M19.5 8H23v16h-3.5" fill="none" stroke="#ffffff" stroke-width="3.2"/><rect x="14.4" y="11" width="3.2" height="10" rx="0.6" fill="#f2600c"/></svg>
 </div>
 <p class="fr-title">faster<span>Rag</span></p>
 <p class="fr-lede">A backend-only RAG framework for FastAPI. Point it at your documents, ask questions, get answers with citations — from a REST API, a terminal or Python. Any vector database, embedding model or LLM, chosen in one config file.</p>

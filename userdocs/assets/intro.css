@@ -8,8 +8,8 @@
 .fr-track,
 .fr-mech,
 .fr-jump {
-  --fr-indigo: #4f46e5;
-  --fr-sky: #38bdf8;
+  --fr-indigo: #c2410c;
+  --fr-sky: #f2600c;
   --fr-amber: #f59e0b;
   --fr-green: #22c55e;
   --fr-red: #ef4444;
@@ -382,7 +382,7 @@
 .fr-modes input:checked + label {
   color: #fff;
   border-color: transparent;
-  background: linear-gradient(120deg, var(--fr-indigo), #0ea5e9);
+  background: linear-gradient(120deg, var(--fr-indigo), #f2600c);
 }
 
 .fr-modes input:focus-visible + label {
@@ -650,7 +650,7 @@
 
 .fr-legend i.fr-key--surface {
   border: none;
-  background: linear-gradient(120deg, var(--fr-indigo), #0ea5e9);
+  background: linear-gradient(120deg, var(--fr-indigo), #f2600c);
 }
 
 .fr-legend i.fr-key--rail {
