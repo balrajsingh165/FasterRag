@@ -96,7 +96,8 @@ def report(client: TestClient) -> dict[str, Any]:
 
 def named(body: dict[str, Any], name: str) -> dict[str, Any]:
     """Return one check from the wire format, failing loudly when it is absent."""
-    return next(check for check in body["checks"] if check["name"] == name)
+    found: dict[str, Any] = next(check for check in body["checks"] if check["name"] == name)
+    return found
 
 
 def test_a_repairable_failure_is_reported_and_not_repaired(
@@ -208,7 +209,10 @@ def fix(client: TestClient) -> dict[str, Any]:
 
 def attempt(body: dict[str, Any], name: str) -> dict[str, Any]:
     """Return one fix attempt from the wire format, failing loudly when it is absent."""
-    return next(entry for entry in body["fixes"]["attempts"] if entry["check"] == name)
+    found: dict[str, Any] = next(
+        entry for entry in body["fixes"]["attempts"] if entry["check"] == name
+    )
+    return found
 
 
 def test_the_repairs_the_cli_makes_are_reachable_over_rest(

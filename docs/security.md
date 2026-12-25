@@ -395,6 +395,32 @@ exposed by these advisories independently of fasterRag**, and should treat `fast
 as unsuitable until upstream ships a fix. TASK-0299 re-checks for one; the ignores are
 deleted the moment it exists.
 
+**Known accepted advisories (`orjson`, `pillow`, reviewed 2026-12-25).** Five more ignores,
+again with **no fixed version** to move to: `orjson` 3.13.0 and `pillow` 13.0.0 are the latest
+releases. The same audit run also reported 31 advisories in `filelock` 4.2.4 and
+`transformers` 5.21.0; those had fixes and were upgraded (to 4.7.0 and 5.27.1), not ignored.
+
+- **`orjson`: `PYSEC-2026-4403`, `-4404`, `-4405`, `-4406`.** Two heap overflows in
+  `orjson.dumps` on attacker-controlled lists, a key-hash collision in `orjson.loads` that can
+  assign a value to the wrong field, and a read from a released `memoryview`. fasterRag never
+  imports `orjson`. It arrived through two extras. Through `milvus` it **was reachable**:
+  `pymilvus` 3.0.2 serialised the JSON payload column, which carries document metadata, with
+  `orjson.dumps`. That path is closed by upgrading to `pymilvus` 3.0.7, which no longer
+  depends on or imports `orjson`; this was checked in its wheel, which has zero references.
+  The remaining path is `chromadb`, which calls `orjson` only in its HTTP client
+  (`api/fastapi.py`, `api/async_fastapi.py`, `api/base_http_client.py`) and HTTP server
+  (`server/fastapi`). The adapter uses an embedded `PersistentClient`, so neither runs. The
+  same caveat as above applies: an operator who runs a Chroma server, or uses Chroma's HTTP
+  client, beside fasterRag is exposed independently of it.
+- **`pillow`: `CVE-2026-137940`.** `ImageMath` integer division or modulo of `INT32_MIN` by
+  `-1` traps and crashes the process; a crafted TIFF can supply that pixel. Pillow is reached
+  only through the `ocr` extra (`pdfplumber`, `pytesseract`, `reportlab`), and none of those,
+  nor fasterRag, imports `ImageMath`. This was checked in pdfplumber 0.11.11, pytesseract 0.3.13
+  and reportlab 5.2.0.
+
+This reasoning is read off the shipped code, not a vendor statement. TASK-0564 re-checks it;
+each ignore is deleted the moment a fixed release exists.
+
 - **Pinned, hash-locked dependencies** — `uv.lock` is committed: 135 packages, 1577 `sha256` hashes. CI runs `uv lock --check`, which re-resolves `pyproject.toml` and fails when the result differs, so a dependency added without relocking is caught at the gate rather than discovered when two machines install different versions.
 - **Dependency audit is blocking**, and runs against the *lockfile* rather than an installed environment — an environment is whatever resolved on that runner today, the lockfile is what everyone actually installs. It reported no advisories across all 135 packages on 2026-08-03 — a result that CI re-establishes on every push rather than a figure quoted from a one-off run.
 - **Dependency licences are checked** in the `supply-chain` job on every push: every release `uv.lock` names for the core install and every extra except `dev` is looked up on PyPI and judged against an allow-list of Apache-2.0-compatible licences (`.github/scripts/check_licences.py`). A licence not on the list fails the build, and so does a package that declares none this check can read. The accepted exceptions are named in the script with their reasons and printed on every run: `psycopg`, `psycopg-binary` and `psycopg-pool` (LGPL-3.0, reached only through the `pgvector` extra), `pypdfium2` (a prose declaration of BSD-3-Clause/Apache-2.0 plus PDFium's bundled notices), and the NVIDIA CUDA runtime packages `torch` pulls in on Linux through the `huggingface`, `rerank` and `all` extras (proprietary, or declaring nothing). An exception lapses when the package's declaration changes or the package leaves the lockfile. Measured 2026-11-12: 167 locked releases, 147 allowed, 20 by those exceptions, none refused or unreadable. *Status (2026-11-12): the exceptions were written with the check and have not yet been confirmed by the maintainer; the LGPL and NVIDIA ones are licence decisions, not engineering ones (TASK-0496).*

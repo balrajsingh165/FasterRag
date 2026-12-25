@@ -42,6 +42,19 @@ runs:
     #   PYSEC-2026-3815 SimpleRBACAuthorizationProvider ignores tenant/database scope
     # Re-checked by TASK-0299; delete an ignore the moment a fixed release exists, and
     # delete all four if the Chroma extra is dropped.
+    #
+    # The orjson and pillow ignores (2026-12-25, TASK-0564) follow the same rule: no fixed
+    # release exists (orjson 3.13.0 and pillow 13.0.0 are the latest), and neither path is
+    # reachable from fasterRag. orjson arrives only through chromadb, which calls it only
+    # in its HTTP client and HTTP server modules, never in the embedded PersistentClient;
+    # pymilvus 3.0.7 no longer uses orjson at all, which removed the one reachable path
+    # (Milvus JSON payloads). pillow's advisory needs ImageMath integer division by -1,
+    # and neither fasterRag nor pdfplumber, pytesseract or reportlab imports ImageMath.
+    #   PYSEC-2026-4403 orjson.loads key-hash collision assigns a value to the wrong key
+    #   PYSEC-2026-4404 orjson.dumps list/tuple heap overflow
+    #   PYSEC-2026-4405 orjson.loads reads a released memoryview
+    #   PYSEC-2026-4406 orjson.dumps nested-array heap overflow
+    #   CVE-2026-137940 pillow ImageMath INT32_MIN / -1 crash
     - name: Audit the exported lockfile
       shell: bash
       run: |
@@ -50,4 +63,9 @@ runs:
           --ignore-vuln PYSEC-2026-311 \
           --ignore-vuln PYSEC-2026-3813 \
           --ignore-vuln PYSEC-2026-3814 \
-          --ignore-vuln PYSEC-2026-3815
+          --ignore-vuln PYSEC-2026-3815 \
+          --ignore-vuln PYSEC-2026-4403 \
+          --ignore-vuln PYSEC-2026-4404 \
+          --ignore-vuln PYSEC-2026-4405 \
+          --ignore-vuln PYSEC-2026-4406 \
+          --ignore-vuln CVE-2026-137940
