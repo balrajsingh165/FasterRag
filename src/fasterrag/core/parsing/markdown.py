@@ -8,6 +8,7 @@ accurate. Structure is what layout-aware chunking depends on
 
 from __future__ import annotations
 
+from functools import cache
 from typing import Final
 
 from markdown_it import MarkdownIt
@@ -41,12 +42,22 @@ def _heading_level(token: Token) -> int:
         return 1
 
 
+@cache
+def _parser() -> MarkdownIt:
+    """Return this process's Markdown parser, built once.
+
+    Building one compiles the link-detection expressions, so a parser per document cost
+    time and churned memory on every ingest; parsing keeps no state on the instance.
+    """
+    return MarkdownIt("commonmark").enable("table")
+
+
 def parse_markdown(data: bytes, *, mime_type: str = "text/markdown") -> ParsedDocument:
     """Parse Markdown into heading, paragraph, list-item, code, and table blocks."""
     builder = DocumentBuilder(mime_type=mime_type, parser="markdown")
     text = decode(data, builder)
 
-    tokens = MarkdownIt("commonmark").enable("table").parse(text)
+    tokens = _parser().parse(text)
     first_heading: str | None = None
 
     index = 0

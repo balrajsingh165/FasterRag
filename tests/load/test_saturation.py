@@ -28,6 +28,7 @@ pointed at it. This module is the floor, not the measurement.
 from __future__ import annotations
 
 import asyncio
+from collections.abc import AsyncIterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, ClassVar
@@ -35,13 +36,21 @@ from typing import Any, ClassVar
 import pytest
 from fastapi.testclient import TestClient
 
+from fasterrag.adapters.embeddings.tiering import TieringRouter
+from fasterrag.adapters.llm.base import Completion, LLMAdapter
+from fasterrag.adapters.vectordb.base import HealthStatus
 from fasterrag.api.main import create_app
 from fasterrag.api.problems import PROBLEM_MEDIA_TYPE
 from fasterrag.config.schema import Settings
 from fasterrag.errors import ErrorCode, IngestionError
 from fasterrag.workers.queues import BoundedQueue
-from tests.soak.workload import build_service, soak_settings, write_corpus
-from tests.unit.api.conftest import StubVectorDB
+from tests.soak.workload import (
+    DiscardingAdapter,
+    HashEmbedder,
+    build_service,
+    soak_settings,
+    write_corpus,
+)
 
 pytestmark = [pytest.mark.load, pytest.mark.timeout(0)]
 
@@ -50,6 +59,28 @@ STORM_ITEMS = 2_000
 STORM_DOCUMENTS = 60
 STORM_REQUESTS = 60
 STORM_CLIENTS = 8
+
+
+class CannedLLM(LLMAdapter):
+    """Answers instantly and offline, so the storm loads fasterRag's own request path."""
+
+    provider = "canned"
+
+    async def complete(self, prompt: str, *, system: str | None = None) -> Completion:
+        """Return a fixed answer without any network call."""
+        return Completion(text="a canned answer", model="canned")
+
+    async def stream(self, prompt: str, *, system: str | None = None) -> AsyncIterator[str]:
+        """Yield the fixed answer as a single token."""
+        yield "a canned answer"
+
+    async def health(self) -> HealthStatus:
+        """Report healthy; there is nothing to reach."""
+        return HealthStatus(healthy=True)
+
+    async def close(self) -> None:
+        """Release nothing; the adapter holds no connection."""
+        return
 
 
 class PeakRecordingQueue(BoundedQueue[Any]):
@@ -148,14 +179,19 @@ def test_the_pipeline_queue_is_bounded_by_configuration_not_by_the_corpus(
 
 def test_a_concurrent_request_storm_never_answers_with_an_untyped_server_error() -> None:
     """Saturation of the request path must stay typed: no bare 500, no unlabelled body."""
-    app = create_app(Settings())
-    app.state.vector_db = StubVectorDB()
+    settings = Settings()
+    app = create_app(settings)
+    app.state.vector_db = DiscardingAdapter(settings)
+    app.state.embeddings = TieringRouter(HashEmbedder(settings))
+    app.state.llm = CannedLLM(settings)
     statuses: list[int] = []
 
     with TestClient(app, raise_server_exceptions=False) as client:
 
         def fire(index: int) -> tuple[int, str, dict[str, Any]]:
-            response = client.post("/v1/query", json={"query": f"allowance {index}"})
+            response = client.post(
+                "/v1/query", json={"query": f"allowance {index}", "stream": False}
+            )
             body = response.json() if response.content else {}
             return response.status_code, response.headers.get("content-type", ""), body
 
