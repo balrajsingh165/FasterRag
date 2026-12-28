@@ -20,7 +20,7 @@
 # becoming a way of never taking a security fix.
 #
 # python:3.12-slim — 3.12.16-slim-trixie, resolved 2026-11-12
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS base
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS base
 
 # ghcr.io/astral-sh/uv:0.12.3 — resolved 2026-11-12. A stage of its own rather than a
 # `COPY --from=<image>` so the pin sits on a FROM line, the only place Dependabot looks.
